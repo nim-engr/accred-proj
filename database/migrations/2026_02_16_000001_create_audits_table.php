@@ -11,18 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('activity_logs', function (Blueprint $table) {
+        Schema::create('audits', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')
-                ->constrained()
-                ->cascadeOnDelete();
-            $table->string('action'); 
-            $table->string('target_type'); // folder / file
-            $table->unsignedBigInteger('target_id');
+            $table->string('title');
             $table->text('description')->nullable();
+            $table->foreignId('created_by_leader_id')->constrained('users')->onDelete('cascade');
             $table->timestamps();
+            $table->softDeletes();
+            
+            $table->index('created_by_leader_id');
         });
-
     }
 
     /**
@@ -30,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('activity_logs');
+        Schema::dropIfExists('audits');
     }
 };
